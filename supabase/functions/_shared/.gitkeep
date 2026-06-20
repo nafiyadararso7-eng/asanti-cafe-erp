@@ -1,0 +1,2 @@
+# Shared code for Edge Functions — notably Zod schemas reused with the frontend
+# (PLan.MD §3, §8.3). Populated from Phase 1 (staff_login) onward.

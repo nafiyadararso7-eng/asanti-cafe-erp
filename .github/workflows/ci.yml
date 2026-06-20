@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+
+# Required to pass before merge to main (PLan.MD §2, §17).
+jobs:
+  web:
+    name: Web — typecheck · lint · format · test · build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prettier check
+        run: npm run format:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm run test
+
+      - name: Build
+        run: npm run build
+
+  migrations:
+    name: Supabase — migration dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Placeholder until Phase 1 adds migrations. Once supabase/migrations
+      # exists, this job spins up the local stack and applies them on a fresh DB
+      # (PLan.MD §14 "Migration safety", §17 "Migration check").
+      - name: No migrations yet
+        run: echo "Phase 1 will add 'supabase db reset' against a fresh Postgres here."

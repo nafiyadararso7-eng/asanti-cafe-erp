@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "Asanti Café & Restaurant",
+    "tagline": "ERP System"
+  },
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "search": "Search",
+    "emptyState": "Nothing here yet."
+  },
+  "phase0": {
+    "shellTitle": "Foundation ready",
+    "shellBody": "Phase 0 scaffolding is in place. The design system, providers, and tooling are wired. Next: Phase 1 — database schema, RLS & auth."
+  }
+}

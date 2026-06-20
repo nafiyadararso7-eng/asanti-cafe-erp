@@ -1,0 +1,2 @@
+# SQL-level tests for RPCs (PLan.MD §17). Every money/stock RPC gets a test that
+# seeds inputs and asserts DB state after. Added alongside the RPCs from Phase 2.

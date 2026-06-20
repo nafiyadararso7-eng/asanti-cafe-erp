@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+storybook-static/
+coverage/
+*.tsbuildinfo
+package-lock.json
+supabase/migrations/

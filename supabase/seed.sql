@@ -1,0 +1,5 @@
+-- Seed data for local development (PLan.MD §4).
+-- Phase 1 populates this with a demo tenant, location, owner profile, and a
+-- handful of raw materials / recipes so the app has something to render.
+--
+-- Intentionally empty for Phase 0 — there is no schema yet.
