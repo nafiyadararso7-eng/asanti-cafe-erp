@@ -35,3 +35,12 @@ enabled = true
 
 [storage]
 enabled = true
+
+# ─────────────── Edge Functions ───────────────
+# staff_login runs before the user has a session, so it must not require a JWT.
+[functions.staff_login]
+verify_jwt = false
+
+# create_staff requires the owner to be signed in.
+[functions.create_staff]
+verify_jwt = true

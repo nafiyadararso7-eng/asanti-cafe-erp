@@ -5,3 +5,4 @@ export { PinInput, type PinInputProps } from './PinInput';
 export { MaskedDots, type MaskedDotsProps } from './MaskedDots';
 export { Modal, type ModalProps } from './Modal';
 export { Table, type Column, type TableProps } from './Table';
+export { TextField, type TextFieldProps } from './TextField';
