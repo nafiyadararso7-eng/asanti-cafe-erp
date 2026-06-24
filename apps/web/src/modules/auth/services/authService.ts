@@ -34,7 +34,7 @@ export const authService = {
   async claimOwnership(fullName: string, phone?: string): Promise<void> {
     const { error } = await supabase.rpc('claim_ownership', {
       p_full_name: fullName,
-      p_phone: phone ?? null,
+      p_phone: phone ?? undefined,
     });
     if (error) throw error;
   },

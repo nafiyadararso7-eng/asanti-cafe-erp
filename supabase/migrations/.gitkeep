@@ -1,2 +1,0 @@
-# Versioned, forward-only SQL migrations (PLan.MD §4, §5).
-# Phase 1 adds the first migration: enums, tables, indexes, RLS, triggers.
