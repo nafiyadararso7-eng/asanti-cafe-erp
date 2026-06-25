@@ -39,6 +39,13 @@ export const authService = {
     if (error) throw error;
   },
 
+  /** Anon-callable UI gate: true once the owner PROFILE exists (claim ran). */
+  async ownerExists(): Promise<boolean> {
+    const { data, error } = await supabase.rpc('owner_exists');
+    if (error) throw error;
+    return data === true;
+  },
+
   // ── Staff: phone + PIN (via Edge Function, then OTP exchange) ─────────────
   async staffLogin(phone: string, pin: string): Promise<void> {
     const { data, error } = await supabase.functions.invoke<{ token_hash: string; email: string }>(

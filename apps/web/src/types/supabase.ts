@@ -1762,6 +1762,7 @@ export type Database = {
         Returns: string
       }
       hash_pin: { Args: { p_pin: string }; Returns: string }
+      owner_exists: { Args: never; Returns: boolean }
       provision_staff: {
         Args: {
           p_full_name: string

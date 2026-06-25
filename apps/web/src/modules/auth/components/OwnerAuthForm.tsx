@@ -1,18 +1,26 @@
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button3D, TextField } from '@/components';
 import { authService } from '../services/authService';
-import { ownerSignUpSchema, type OwnerSignUpInput } from '../schemas';
+import { ownerSignInSchema, ownerSignUpSchema, type OwnerSignUpInput } from '../schemas';
 
 type Mode = 'signin' | 'signup';
 
 /**
- * Owner email + password form. Sign-up creates the Supabase Auth account; the
- * caller then claims ownership (onboarding). TOTP enrollment is offered after
- * login but not enforced until hardening (per the chosen Phase 1 scope).
+ * Owner email + password form. Sign-up creates the Supabase Auth account; after
+ * email confirmation the owner claims ownership (onboarding). The sign-up
+ * control shows only when no owner profile exists yet (`canSignUp`, derived from
+ * owner_exists()); once the owner is claimed it disappears permanently. TOTP
+ * enrollment is offered after login but not enforced until hardening.
  */
-export function OwnerAuthForm({ onAuthed }: { onAuthed: () => void }) {
+export function OwnerAuthForm({
+  onAuthed,
+  canSignUp,
+}: {
+  onAuthed: () => void;
+  canSignUp: boolean;
+}) {
   const [mode, setMode] = useState<Mode>('signin');
   const [serverError, setServerError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -22,7 +30,12 @@ export function OwnerAuthForm({ onAuthed }: { onAuthed: () => void }) {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<OwnerSignUpInput>({
-    resolver: zodResolver(ownerSignUpSchema),
+    // Validate against the active mode's schema so sign-in does not require
+    // full_name (collected only by the sign-up form). RHF reads the latest
+    // resolver each render, so toggling mode revalidates correctly.
+    resolver: (mode === 'signup'
+      ? zodResolver(ownerSignUpSchema)
+      : zodResolver(ownerSignInSchema)) as Resolver<OwnerSignUpInput>,
   });
 
   const onSubmit = handleSubmit(async (values) => {
@@ -81,19 +94,21 @@ export function OwnerAuthForm({ onAuthed }: { onAuthed: () => void }) {
         {mode === 'signup' ? 'Create owner account' : 'Sign in'}
       </Button3D>
 
-      <button
-        type="button"
-        className="text-center text-sm text-espresso-500 hover:text-espresso-800"
-        onClick={() => {
-          setMode((m) => (m === 'signin' ? 'signup' : 'signin'));
-          setServerError(null);
-          setInfo(null);
-        }}
-      >
-        {mode === 'signin'
-          ? 'First time? Create the owner account'
-          : 'Already have an account? Sign in'}
-      </button>
+      {canSignUp && (
+        <button
+          type="button"
+          className="text-center text-sm text-espresso-500 hover:text-espresso-800"
+          onClick={() => {
+            setMode((m) => (m === 'signin' ? 'signup' : 'signin'));
+            setServerError(null);
+            setInfo(null);
+          }}
+        >
+          {mode === 'signin'
+            ? 'First time? Create the owner account'
+            : 'Already have an account? Sign in'}
+        </button>
+      )}
     </form>
   );
 }

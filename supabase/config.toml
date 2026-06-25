@@ -30,6 +30,11 @@ jwt_expiry = 3600
 enable_refresh_token_rotation = true
 refresh_token_reuse_interval = 10
 
+[auth.email]
+# Owner must verify their email during initial setup (Login Phase). On the
+# hosted project the operative switch is Auth → Email → "Confirm email" = ON.
+enable_confirmations = true
+
 [auth.mfa]
 # Owner TOTP required (PLan.MD §7.1).
 max_enrolled_factors = 5
